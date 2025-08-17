@@ -1,0 +1,194 @@
+@import 'colors';
+
+.navbar {
+  position: relative;
+
+  .scrolled {
+    background: rgba(26, 26, 26, 0.98);
+    padding: 0.5rem 0;
+  }
+
+  .desktop-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid $border-color;
+    padding: 1rem 0;
+    z-index: 1000;
+    transition: $transition;
+    .desktop-nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: $light-text;
+      }
+
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 900;
+        background: linear-gradient(45deg, $primary-orange, $secondary-orange);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: $gray-text;
+        text-decoration: none;
+        font-weight: 500;
+        transition: $transition;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: $primary-orange;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: $primary-orange;
+        transition: $transition;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .cta-button {
+        background: linear-gradient(45deg, $primary-orange, $accent-orange);
+        color: $light-text;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: $transition;
+        border: none;
+        cursor: pointer;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: $light-text;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+    }
+  }
+
+
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0.75rem 0;
+    .desktop-nav{
+      display: none;
+    }
+    .mobile-nav{
+      display: flex;
+      justify-content: center;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid $border-color;
+      padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom));
+      z-index: 1000;
+      width: 100%;
+
+      .mobile-nav-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        padding: 0 5%;
+      }
+
+      .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: $gray-text;
+        text-decoration: none;
+        transition: $transition;
+        padding: 0.5rem;
+        border-radius: 10px;
+        min-width: 60px;
+      }
+
+      .mobile-nav-item:hover,
+      .mobile-nav-item.active {
+        color: $primary-orange;
+        background: rgba(255, 107, 53, 0.1);
+      }
+
+      .mobile-nav-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-nav-text {
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .nav-menu.active {
+    top: 100%;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 0 1rem;
+  }
+}
+

@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'colors';
+
+* {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, $dark-bg 0%, $dark-bg 100%);
+  color: $light-text;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+p {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, div {
+  white-space: normal;
+  word-break: break-word;
+}
