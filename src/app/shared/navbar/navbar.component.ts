@@ -1,6 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {RouterModule} from '@angular/router';
+import {Router, RouterModule} from '@angular/router';
 import {CommonModule} from '@angular/common';
 import {AuthService} from "../../core/auth.service";
 
@@ -21,38 +21,41 @@ import {AuthService} from "../../core/auth.service";
                     <ul class="nav-menu" id="nav-menu">
                         <li><a class="nav-link" routerLink="/home">Accueil</a></li>
                         <li><a class="nav-link" routerLink="/map">Carte</a></li>
-                        <li><a class="nav-link" routerLink="/rendezvous">Créer</a></li>
+                        <li><a class="nav-link" routerLink="/rendezvous">RDV</a></li>
                         <li><a class="nav-link" routerLink="/">Groupes</a></li>
-                        <li *ngIf="user$ | async as user;"><a class="nav-link" routerLink="/profil">{{user.displayName}}</a></li>
-                        <li><a class="cta-button" style="cursor:pointer">Proposer une balade</a></li>
+                        <li *ngIf="user$ | async as user; else login"><a class="nav-link" routerLink="/profil">{{user.displayName}}</a></li>
+                        <ng-template #login>
+                            <li><a class="nav-link" routerLink="/login">👤 Login</a></li>
+                        </ng-template>
+                        <li><a (click)="logout()" class="cta-button">Créer une balade</a></li>
                     </ul>
                 </div>
             </div>
             <div class="mobile-nav">
                 <div class="mobile-nav-container">
-                    <a href="/home" class="mobile-nav-item active">
+                    <a routerLink="/home" class="mobile-nav-item active">
                         <span class="mobile-nav-icon">🏠</span>
                         <span class="mobile-nav-text">Accueil</span>
                     </a>
-                    <a href="/map" class="mobile-nav-item">
+                    <a routerLink="/map" class="mobile-nav-item">
                         <span class="mobile-nav-icon">🗺️</span>
                         <span class="mobile-nav-text">Carte</span>
                     </a>
-                    <a href="/rendezvous" class="mobile-nav-item">
+                    <a routerLink="/rendezvous" class="mobile-nav-item">
                         <span class="mobile-nav-icon">➕</span>
                         <span class="mobile-nav-text">Créer</span>
                     </a>
-                    <a href="/home" class="mobile-nav-item">
+                    <a routerLink="/home" class="mobile-nav-item">
                         <span class="mobile-nav-icon">👥</span>
                         <span class="mobile-nav-text">Groupes</span>
                     </a>
                     <a *ngIf="user$ | async as user; else login" href="#" class="mobile-nav-item">
                         <span class="mobile-nav-icon">👤</span>
-                        <span class="mobile-nav-text">Profil</span>
+                        <span class="mobile-nav-text">{{user.displayName}}</span>
                     </a>
                     
                     <ng-template #login>
-                        <a href="/login" class="mobile-nav-item">
+                        <a routerLink="/login" class="mobile-nav-item">
                             <span class="mobile-nav-icon">👤</span>
                             <span class="mobile-nav-text">Login</span>
                         </a>
@@ -68,6 +71,7 @@ import {AuthService} from "../../core/auth.service";
 })
 export class NavbarComponent implements OnInit {
     private authService = inject(AuthService);
+    private router = inject(Router);
 
     user$ = this.authService.user$;
 
@@ -77,7 +81,7 @@ export class NavbarComponent implements OnInit {
 
     logout() {
         this.authService.logout().then(() => {
-            location.href = '/home';
+            this.router.navigate(['/home']);
         });
     }
 }
