@@ -1,0 +1,164 @@
+@import "colors";
+
+button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  border-radius: 20px;
+  padding: 8px 16px;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 25px;
+
+  &:hover {
+    background: rgba(255, 107, 53, 0.1);
+  }
+}
+
+.rdv-card {
+  background: rgba(255, 107, 53, 0.15);
+  border-color: #ff6b35;
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  width: 80vw;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(45deg, #ff6b35, #ffa500);
+  }
+
+  .rdv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+
+    .rdv-time {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #ff6b35;
+      margin: 0;
+    }
+
+    .rdv-date {
+      font-size: 0.9rem;
+      color: #ffa500;
+      margin-top: 2px;
+    }
+  }
+
+  .rdv-body {
+    display: flex;
+    justify-content: space-between;
+
+    .body-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      span {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 107, 53, 0.3);
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+    }
+  }
+
+  .rdv-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    &.status-confirmed {
+      background: rgba(46, 160, 67, 0.2);
+      color: #2ea043;
+      border: 1px solid #2ea043;
+    }
+
+    &.status-pending {
+      background: rgba(255, 171, 0, 0.2);
+      color: #ffab00;
+      border: 1px solid #ffab00;
+    }
+
+    &.status-cancelled {
+      background: rgba(244, 67, 54, 0.2);
+      color: #f44336;
+      border: 1px solid #f44336;
+    }
+  }
+
+  .rdv-location {
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .rdv-destination {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .rdv-description {
+    color: #999;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .rdv-participants {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .participants-count {
+      color: #ffa500;
+      font-weight: 600;
+    }
+
+    .participants-avatars {
+      display: flex;
+      gap: -8px;
+
+      .avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #ff6b35, #ff4500);
+        border: 2px solid #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: white;
+        margin-left: -8px;
+
+        &:first-child {
+          margin-left: 0;
+        }
+
+        &.more {
+          background: rgba(255, 107, 53, 0.3);
+          font-size: 10px;
+        }
+      }
+    }
+  }
+}

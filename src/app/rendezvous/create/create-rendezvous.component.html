@@ -1,0 +1,35 @@
+<div class="create-rdv-container">
+    <h2>Créer un rendez-vous</h2>
+
+    <form [formGroup]="rdvForm" (ngSubmit)="createRdv()">
+
+        <input formControlName="titre" placeholder="Titre" />
+        <textarea formControlName="description" placeholder="Description"></textarea>
+        <input formControlName="adresse" placeholder="Adresse" />
+
+        <div formGroupName="lieu">
+            <input formControlName="lat" placeholder="Latitude" type="number" />
+            <input formControlName="lng" placeholder="Longitude" type="number" />
+        </div>
+
+        <input formControlName="date" type="date" />
+        <input formControlName="heureRdv" type="time" />
+        <input formControlName="heureDepart" type="time" />
+
+        <select formControlName="typeBalade">
+            <option *ngFor="let t of typeBaladeOptions" [value]="t">{{ t }}</option>
+        </select>
+
+        <select formControlName="status">
+            <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+        </select>
+
+        <input formControlName="nbMotardMax" type="number" />
+
+        <button type="submit">Créer RDV</button>
+    </form>
+
+
+    <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+</div>

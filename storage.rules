@@ -1,9 +1,12 @@
 rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
 
-service firebase.storage {
-  match /b/{bucket}/o {
-    match /{allPaths=**} {
-      allow read, write: if false;
+    match /rendez-vous/{rdvId} {
+      allow read: if true; // tout le monde peut lire
+      allow create: if request.auth != null; // seul un utilisateur connecté peut créer
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.createurId;
     }
+
   }
 }

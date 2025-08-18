@@ -1,22 +1,134 @@
-<div class="list-container">
-  <h2>Rendez-vous Motards</h2>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <img src="assets/logo_circle.svg" class="logo-icon" alt="Logo WeRide" height="50"/>
+            <h1>WeRide</h1>
+        </div>
+        <div class="subtitle">Gérez vos rendez-vous moto</div>
+    </div>
 
-  <button type="button" class="btn btn-primary" [routerLink]="['/rendezvous/create']">
-    Créer un Rasso
-  </button>
+    <div class="main-content">
+        <!-- Section Liste des RDV -->
+        <div class="rdv-section">
+            <div class="section-header">
+                <h2 class="section-title">📅 Mes Rendez-vous</h2>
+                <button class="create-btn" (click)="createNewRdv()">
+                    <span>➕</span>
+                    Créer un RDV
+                </button>
+            </div>
 
-  <ul *ngIf="rendezvous?.length; else noRdv" class="rdv-list">
-    <li *ngFor="let rdv of rendezvous; trackBy: trackById" class="rdv-item">
-      <h3>{{ rdv.titre }}</h3>
-      <p>{{ rdv.description }}</p>
-      <p>Date: {{ rdv.date | date:'short' }}</p>
-      <p>Lieu: {{ rdv.adresse }}</p>
-    </li>
-  </ul>
+            <div class="filters">
+                <button
+                        class="filter-btn"
+                        [class.active]="currentFilter === 'all'"
+                        (click)="applyFilter('all')">
+                    Tous
+                </button>
+                <button
+                        class="filter-btn"
+                        [class.active]="currentFilter === 'confirmed'"
+                        (click)="applyFilter('confirmed')">
+                    Confirmés
+                </button>
+                <button
+                        class="filter-btn"
+                        [class.active]="currentFilter === 'pending'"
+                        (click)="applyFilter('pending')">
+                    En attente
+                </button>
+                <button
+                        class="filter-btn"
+                        [class.active]="currentFilter === 'today'"
+                        (click)="applyFilter('today')">
+                    Aujourd'hui
+                </button>
+            </div>
 
-  <ng-template #noRdv>
-    <p>Aucun rendez-vous disponible pour le moment.</p>
-  </ng-template>
+            <div class="rdv-list" *ngIf="!loading">
+                <!-- Loader -->
+                <div *ngIf="loading" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Chargement des rendez-vous...</p>
+                </div>
 
-  <app-map *ngIf="lieux.length > 0" [points]="lieux"></app-map>
+                <!-- État vide -->
+                <div *ngIf="!loading && filteredRdvList.length === 0" class="empty-state">
+                    <div class="icon">🏍️</div>
+                    <h3>Aucun rendez-vous trouvé</h3>
+                    <p>Créez votre premier RDV pour commencer !</p>
+                </div>
+
+                <!-- Liste des RDV -->
+                <div
+                        *ngFor="let rdv of filteredRdvList"
+                        class="rdv-card"
+                        [class.selected]="selectedRdv?.id === rdv.id"
+                        (click)="selectRdv(rdv)">
+
+                    <div class="rdv-header">
+                        <div>
+                            <div class="title">{{ rdv.adresse }}</div>
+                            <div class="rdv-date">{{ utils.formatDate(rdv.date) }}</div>
+                        </div>
+                        <div class="rdv-status" [ngClass]="utils.getStatusClass(rdv.status)">
+                            {{ utils.getStatusLabel(rdv.status) }}
+                        </div>
+                    </div>
+                    <div class="rdv-body">
+                        <div class="body-left">
+                            <div class="rdv-location">{{ rdv.adresse }}</div>
+                            <div class="rdv-destination">→ {{ rdv.titre }}</div>
+                            <div class="rdv-description" *ngIf="rdv.description">{{ rdv.description }}</div>
+                        </div>
+                        <div class="body-right">
+                            <span>RDV {{rdv.heureRdv}}</span>
+                            <span>Départ {{rdv.heureDepart}}</span>
+                        </div>
+                    </div>
+
+                    <div class="rdv-participants">
+                        <div class="participants-count">
+                            {{ rdv.participants.length }} motard{{ rdv.participants.length > 1 ? 's' : '' }} / {{rdv.nbMotardMax}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Carte -->
+        <div class="map-section">
+            <div class="section-header">
+                <h2 class="section-title">🗺️ Carte des RDV</h2>
+            </div>
+
+            <div class="map-container">
+                <div class="map-overlay">
+                    <input type="text" class="search-bar" placeholder="Rechercher une zone...">
+                </div>
+
+                <!-- Points sur la carte -->
+                <div
+                        *ngFor="let rdv of filteredRdvList"
+                        class="map-pin"
+                        [ngClass]="{
+            'pin-confirmed': rdv.status === StatusEnum.CONFIRME,
+            'pin-pending': rdv.status === StatusEnum.EN_ATTENTE,
+            'pin-selected': selectedRdv?.id === rdv.id
+          }"
+                        [style.top.%]="(rdv.lieu.lat - 45) * 10 + 50"
+                        [style.left.%]="(rdv.lieu.lng - 2) * 10 + 50"
+                        (click)="onMapPinClick(rdv)"
+                        (mouseenter)="showTooltip($event, rdv)"
+                        (mouseleave)="hideTooltip()">
+                </div>
+
+                <!-- Tooltip -->
+                <div class="map-tooltip" #mapTooltip style="display: none;">
+                    <div class="tooltip-time">{{ tooltipData?.time }}</div>
+                    <div class="tooltip-location">{{ tooltipData?.location }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

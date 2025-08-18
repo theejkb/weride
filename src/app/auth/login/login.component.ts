@@ -107,7 +107,7 @@ export class LoginComponent {
   async login() {
     try {
       await this.authService.loginWithEmail(this.email, this.password);
-      await this.router.navigate(['/home']);
+      await this.router.navigate(['/']);
     } catch (error: any) {
       this.errorMessage = error.message;
     }
@@ -116,7 +116,7 @@ export class LoginComponent {
   async loginWithGoogle() {
     try {
       await this.authService.loginWithGoogle();
-      await this.router.navigate(['/home']);
+      await this.router.navigate(['/']);
     } catch (error: any) {
       this.errorMessage = error.message;
     }

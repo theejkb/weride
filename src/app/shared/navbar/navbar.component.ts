@@ -19,9 +19,9 @@ import {AuthService} from "../../core/auth.service";
                     </a>
     
                     <ul class="nav-menu" id="nav-menu">
-                        <li><a class="nav-link" routerLink="/home">Accueil</a></li>
+                        <li><a class="nav-link" routerLink="/">Accueil</a></li>
                         <li><a class="nav-link" routerLink="/map">Carte</a></li>
-                        <li><a class="nav-link" routerLink="/rendezvous">RDV</a></li>
+                        <li><a class="nav-link" routerLink="/rdv">RDV</a></li>
                         <li><a class="nav-link" routerLink="/">Groupes</a></li>
                         <li *ngIf="user$ | async as user; else login"><a class="nav-link" routerLink="/profil">{{user.displayName}}</a></li>
                         <ng-template #login>
@@ -33,7 +33,7 @@ import {AuthService} from "../../core/auth.service";
             </div>
             <div class="mobile-nav">
                 <div class="mobile-nav-container">
-                    <a routerLink="/home" class="mobile-nav-item active">
+                    <a routerLink="/" class="mobile-nav-item active">
                         <span class="mobile-nav-icon">🏠</span>
                         <span class="mobile-nav-text">Accueil</span>
                     </a>
@@ -41,11 +41,11 @@ import {AuthService} from "../../core/auth.service";
                         <span class="mobile-nav-icon">🗺️</span>
                         <span class="mobile-nav-text">Carte</span>
                     </a>
-                    <a routerLink="/rendezvous" class="mobile-nav-item">
+                    <a routerLink="/rdv" class="mobile-nav-item">
                         <span class="mobile-nav-icon">➕</span>
                         <span class="mobile-nav-text">Créer</span>
                     </a>
-                    <a routerLink="/home" class="mobile-nav-item">
+                    <a routerLink="/" class="mobile-nav-item">
                         <span class="mobile-nav-icon">👥</span>
                         <span class="mobile-nav-text">Groupes</span>
                     </a>
@@ -81,7 +81,7 @@ export class NavbarComponent implements OnInit {
 
     logout() {
         this.authService.logout().then(() => {
-            this.router.navigate(['/home']);
+            this.router.navigate(['/']);
         });
     }
 }
