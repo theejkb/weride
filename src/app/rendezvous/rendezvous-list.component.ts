@@ -7,11 +7,12 @@ import {RendezvousService} from "../core/rendezvous.service";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {Utils} from "../shared/utils";
+import {MapComponent} from "../map/map.component";
 
 @Component({
   selector: 'app-rendezvous-list',
   standalone: true,
-    imports: [CommonModule, FormsModule, RouterModule],
+    imports: [CommonModule, FormsModule, RouterModule, MapComponent],
   templateUrl: './rendezvous-list.component.html',
   styleUrl: './rendezvous-list.component.scss'
 })

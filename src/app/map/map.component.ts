@@ -1,63 +1,38 @@
-import { Component, Input, AfterViewInit, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Map, NavigationControl } from 'maplibre-gl';
+import {CommonModule} from "@angular/common";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {RouterModule} from "@angular/router";
 
 @Component({
   selector: 'app-map',
-  template: `<div #mapContainer style="height: 300px;"></div>`,
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, RouterModule, ReactiveFormsModule],
+  templateUrl: './map.component.html',
+  styleUrls: ['./map.component.scss']
 })
 export class MapComponent implements AfterViewInit {
-  @Input() points: { lat: number; lng: number }[] = [];
-  @ViewChild('mapContainer', { static: true }) mapContainer!: ElementRef<HTMLDivElement>;
-  private isBrowser: boolean;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
-    this.isBrowser = isPlatformBrowser(this.platformId);
-  }
+  @ViewChild('map')
+  private mapContainer!: ElementRef<HTMLElement>;
 
-  async ngAfterViewInit() {
-    if (!this.isBrowser) return;
+  ngAfterViewInit() {
+    const myAPIKey = '8bb57935662c468ca6b7ba77b8afacb8';
+    const mapStyle = 'https://maps.geoapify.com/v1/styles/positron/style.json';
 
-    const L = await import('leaflet');
+    const initialState = {
+      lng: 50,
+      lat: 50,
+      zoom: 5,
+    };
 
-    const map = L.map(this.mapContainer.nativeElement);
+    const map = new Map({
+      container: this.mapContainer.nativeElement,
+      style: `${mapStyle}?apiKey=${myAPIKey}`,
+      center: [initialState.lng, initialState.lat],
+      zoom: initialState.zoom,
+    });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
-
-    // Récupérer la position de l'utilisateur
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(position => {
-        const userLatLng = L.latLng(position.coords.latitude, position.coords.longitude);
-
-        // Ajouter un cercle de 50 km autour de la position
-        const circle = L.circle(userLatLng, { radius: 50000 });
-        circle.addTo(map);
-
-        // Ajuster la carte pour inclure le cercle et les markers
-        const allPoints = this.points.map(p => L.latLng(p.lat, p.lng));
-        allPoints.push(userLatLng); // inclure la position utilisateur
-
-        const bounds = L.latLngBounds(allPoints);
-        map.fitBounds(bounds);
-
-        // Ajouter les markers
-        this.points.forEach(p => L.marker([p.lat, p.lng]).addTo(map));
-
-        // Ajouter un marker pour l'utilisateur
-        L.marker(userLatLng, { title: 'Vous êtes ici' }).addTo(map);
-      }, err => {
-        console.error('Erreur de géolocalisation :', err);
-        // fallback si géolocalisation refusée
-        map.setView([46.5, 2.5], 6);
-        this.points.forEach(p => L.marker([p.lat, p.lng]).addTo(map));
-      });
-    } else {
-      // fallback si géolocalisation non supportée
-      map.setView([46.5, 2.5], 6);
-      this.points.forEach(p => L.marker([p.lat, p.lng]).addTo(map));
-    }
+    map.addControl(new NavigationControl());
   }
 }

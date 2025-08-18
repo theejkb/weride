@@ -217,7 +217,7 @@
         <button
                 type="submit"
                 class="submit-btn"
-                [disabled]="loading || rdvForm.invalid"
+                [disabled]="loading"
         >
             <span *ngIf="loading" class="spinner"></span>
             <span *ngIf="!loading">🏍️ Créer le rendez-vous</span>

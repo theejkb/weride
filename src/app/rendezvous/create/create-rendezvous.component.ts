@@ -52,8 +52,8 @@ export class CreateRendezvousComponent implements OnInit {
             description: [''],
             adresse: ['', [Validators.required]],
             lieu: this.fb.group({
-                lat: [null, Validators.required],
-                lng: [null, Validators.required]
+                lat: [null],
+                lng: [null]
             }),
             date: [null, Validators.required],
             heureRdv: ['', Validators.required],
