@@ -26,4 +26,5 @@ export interface RendezVous {
   createurId: string | undefined;
   participants: string[];
   createdAt: Date;
+  distanceKm?: number;
 }

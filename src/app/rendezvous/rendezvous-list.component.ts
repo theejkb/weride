@@ -3,7 +3,7 @@ import {Router, RouterModule} from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import {RendezVous, StatusEnum} from "./models/rendezvous.model";
-import {RendezvousService} from "./rendezvous.service";
+import {RendezvousService} from "../core/rendezvous.service";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {Utils} from "../shared/utils";
@@ -11,7 +11,7 @@ import {Utils} from "../shared/utils";
 @Component({
   selector: 'app-rendezvous-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+    imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './rendezvous-list.component.html',
   styleUrl: './rendezvous-list.component.scss'
 })

@@ -1,7 +1,6 @@
 @import "colors";
 
 .hero {
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -181,10 +180,37 @@
       box-shadow: $shadow;
       border-color: $primary-orange;
     }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid $primary-orange;
+      background: linear-gradient(45deg, $primary-orange, $accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 900;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: $transition;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+    }
   }
 
 
   .action-icon {
+    display: flex;
+    justify-content: center;
     font-size: 4rem;
     margin-bottom: 1.5rem;
     color: $primary-orange;
@@ -233,7 +259,6 @@
 .stats {
   background: rgba(255, 255, 255, 0.02);
   padding: 4rem 2rem;
-  margin-bottom: 100px;
   border-top: 1px solid $border-color;
   border-bottom: 1px solid $border-color;
 
@@ -275,13 +300,15 @@
       gap: 50px;
       justify-content: flex-start;
 
-      .hero-logo{
+      .hero-logo {
         flex-direction: column;
         gap: 0;
-        img{
+
+        img {
           max-height: 100%;
         }
-        h1{
+
+        h1 {
           font-size: 2rem;
         }
       }
@@ -301,7 +328,7 @@
       padding: 2rem;
     }
   }
-  .stats{
+  .stats {
     .stats-container {
       grid-template-columns: repeat(2, 1fr);
       gap: 2rem;

@@ -1,0 +1,111 @@
+<div class="profile-container">
+    <div class="profile-header">
+        <h1 class="profile-title">Mon Profil</h1>
+        <p class="profile-subtitle">Personnalisez votre présence dans la communauté WeRide</p>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-content">
+
+            <!-- Avatar Section -->
+            <div class="avatar-container">
+                <div class="avatar" id="avatar" (click)="onAvatarClick()">
+                    <img *ngIf="userProfile.photoURL; else initials" [src]="userProfile.photoURL" alt="Avatar">
+                    <ng-template #initials>
+                        <span id="avatar-initials">{{ userProfile.pseudo?.charAt(0) || 'SC' }}</span>
+                    </ng-template>
+                    <div class="avatar-overlay">
+                        <span class="camera-icon">📷</span>
+                    </div>
+                </div>
+                <input #avatarUpload (change)="onFileSelected($event)" class="avatar-upload" type="file" accept="image/*" />
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number">{{sortiesCreees}}</div>
+                    <div class="stat-label">Sorties créées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{sortiesRejointes}}</div>
+                    <div class="stat-label">Sorties rejointes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{totalKm}}</div>
+                    <div class="stat-label">Kilomètres</div>
+                </div>
+            </div>
+
+            <!-- Profile Form -->
+            <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+                <div class="form-row two-cols">
+                    <div class="form-group">
+                        <label for="pseudo">👤 Pseudo</label>
+                        <input type="text" id="pseudo" formControlName="pseudo" class="form-input" maxlength="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">📧 Email</label>
+                        <input type="email" id="email" formControlName="email" class="form-input" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bio">📝 Bio</label>
+                        <textarea id="bio" formControlName="bio" class="form-input form-textarea" maxlength="160"></textarea>
+                    </div>
+                </div>
+
+                <div class="social-section">
+                    <h3 class="social-title">
+                        <span class="form-icon">🌐</span>
+                        Réseaux sociaux
+                    </h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="form-icon">📷</span>
+                                Instagram
+                            </label>
+                            <div class="social-input-group">
+                                <span class="social-prefix">&#64;</span>
+                                <input type="text" formControlName="instagram" name="instagram" class="form-input social-input" placeholder="votre_compte" value="riderjohn_moto">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="form-icon">🎵</span>
+                                TikTok
+                            </label>
+                            <div class="social-input-group">
+                                <span class="social-prefix">&#64;</span>
+                                <input type="text" formControlName="tiktok" name="tiktok" class="form-input social-input" placeholder="votre_compte" value="john_rides">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-preview" id="social-preview">
+                        <a href="#" class="social-link instagram" target="_blank">
+                            📷 &#64;{{userProfile.instagram}}
+                        </a>
+                        <a href="#" class="social-link tiktok" target="_blank">
+                            🎵 &#64;{{userProfile.tiktok}}
+                        </a>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary" (click)="saveProfile()">💾 Enregistrer</button>
+                    <button type="button" class="btn btn-secondary" (click)="profileForm.reset(userProfile)">❌ Annuler</button>
+                </div>
+            </form>
+
+            <div *ngIf="successMessage" class="success-message">
+                ✅ Profil mis à jour avec succès !
+            </div>
+        </div>
+    </div>
+</div>

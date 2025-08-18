@@ -12,7 +12,6 @@ export class AuthGuard implements CanActivate {
     private router = inject(Router);
 
     canActivate(): Observable<boolean> {
-        console.log(this.authService.user$)
         return this.authService.user$.pipe(
             map(user => {
                 if (user) {

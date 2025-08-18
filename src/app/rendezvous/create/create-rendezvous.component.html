@@ -1,35 +1,227 @@
 <div class="create-rdv-container">
-    <h2>Créer un rendez-vous</h2>
+    <div class="header">
+        <button class="back-btn" (click)="goBack()">
+            <span class="back-icon">←</span>
+            Retour
+        </button>
+        <div class="logo">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b35"/>
+                        <stop offset="100%" style="stop-color:#ff4500"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="55" fill="url(#logoGradient)"/>
+                <text x="60" y="75" font-family="Arial" font-size="36" font-weight="900" text-anchor="middle"
+                      fill="white">WR
+                </text>
+            </svg>
+        </div>
+        <h1>Nouveau RDV</h1>
+        <p class="subtitle">Organisez votre sortie moto</p>
+    </div>
 
-    <form [formGroup]="rdvForm" (ngSubmit)="createRdv()">
-
-        <input formControlName="titre" placeholder="Titre" />
-        <textarea formControlName="description" placeholder="Description"></textarea>
-        <input formControlName="adresse" placeholder="Adresse" />
-
-        <div formGroupName="lieu">
-            <input formControlName="lat" placeholder="Latitude" type="number" />
-            <input formControlName="lng" placeholder="Longitude" type="number" />
+    <form [formGroup]="rdvForm" (ngSubmit)="createRdv()" class="rdv-form">
+        <!-- Titre -->
+        <div class="form-group">
+            <label class="form-label" for="titre">
+                🏷️ Titre du rendez-vous *
+            </label>
+            <input
+                    id="titre"
+                    formControlName="titre"
+                    type="text"
+                    class="form-input"
+                    [class.error]="isFieldInvalid('titre')"
+                    placeholder="Ex: Sortie dans les Alpes"
+            />
+            <div *ngIf="isFieldInvalid('titre')" class="error-message">
+                {{ getFieldError('titre') }}
+            </div>
         </div>
 
-        <input formControlName="date" type="date" />
-        <input formControlName="heureRdv" type="time" />
-        <input formControlName="heureDepart" type="time" />
+        <!-- Description -->
+        <div class="form-group">
+            <label class="form-label" for="description">
+                📝 Description
+            </label>
+            <textarea
+                    id="description"
+                    formControlName="description"
+                    class="form-textarea"
+                    placeholder="Décrivez votre sortie : itinéraire, niveau requis, points d'intérêt..."
+                    rows="3"
+            ></textarea>
+        </div>
 
-        <select formControlName="typeBalade">
-            <option *ngFor="let t of typeBaladeOptions" [value]="t">{{ t }}</option>
-        </select>
+        <!-- Adresse -->
+        <div class="form-group">
+            <label class="form-label" for="adresse">
+                📍 Point de rendez-vous *
+            </label>
+            <input
+                    id="adresse"
+                    formControlName="adresse"
+                    type="text"
+                    class="form-input"
+                    [class.error]="isFieldInvalid('adresse')"
+                    placeholder="Ex: Parking Carrefour, 123 Rue de la Liberté, Lyon"
+            />
+            <div *ngIf="isFieldInvalid('adresse')" class="error-message">
+                {{ getFieldError('adresse') }}
+            </div>
+        </div>
 
-        <select formControlName="status">
-            <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
-        </select>
+        <!-- Date et heures -->
+        <div class="form-row">
+            <div class="form-group flex-1">
+                <label class="form-label" for="date">
+                    📅 Date *
+                </label>
+                <input
+                        id="date"
+                        formControlName="date"
+                        type="date"
+                        class="form-input"
+                        [class.error]="isFieldInvalid('date')"
+                />
+                <div *ngIf="isFieldInvalid('date')" class="error-message">
+                    {{ getFieldError('date') }}
+                </div>
+            </div>
+        </div>
 
-        <input formControlName="nbMotardMax" type="number" />
+        <div class="form-row">
+            <div class="form-group flex-1">
+                <label class="form-label" for="heureRdv">
+                    ⏰ Heure RDV *
+                </label>
+                <input
+                        id="heureRdv"
+                        formControlName="heureRdv"
+                        type="time"
+                        class="form-input"
+                        [class.error]="isFieldInvalid('heureRdv')"
+                />
+                <div *ngIf="isFieldInvalid('heureRdv')" class="error-message">
+                    {{ getFieldError('heureRdv') }}
+                </div>
+            </div>
 
-        <button type="submit">Créer RDV</button>
+            <div class="form-group flex-1">
+                <label class="form-label" for="heureDepart">
+                    🚀 Heure départ *
+                </label>
+                <input
+                        id="heureDepart"
+                        formControlName="heureDepart"
+                        type="time"
+                        class="form-input"
+                        [class.error]="isFieldInvalid('heureDepart')"
+                />
+                <div *ngIf="isFieldInvalid('heureDepart')" class="error-message">
+                    {{ getFieldError('heureDepart') }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Type de balade -->
+        <div class="form-group">
+            <label class="form-label" for="typeBalade">
+                🏍️ Type de balade *
+            </label>
+            <select
+                    id="typeBalade"
+                    formControlName="typeBalade"
+                    class="form-select"
+                    [class.error]="isFieldInvalid('typeBalade')"
+            >
+                <option *ngFor="let type of typeBaladeOptions" [value]="type">
+                    {{ typeBaladeLabels[type] || type }}
+                </option>
+            </select>
+            <div *ngIf="isFieldInvalid('typeBalade')" class="error-message">
+                {{ getFieldError('typeBalade') }}
+            </div>
+        </div>
+
+        <!-- Statut -->
+        <div class="form-group">
+            <label class="form-label" for="status">
+                ✅ Statut *
+            </label>
+            <select
+                    id="status"
+                    formControlName="status"
+                    class="form-select"
+                    [class.error]="isFieldInvalid('status')"
+            >
+                <option *ngFor="let status of statusOptions" [value]="status">
+                    {{ statusLabels[status] || status }}
+                </option>
+            </select>
+            <div *ngIf="isFieldInvalid('status')" class="error-message">
+                {{ getFieldError('status') }}
+            </div>
+        </div>
+
+        <!-- Participants et distance -->
+        <div class="form-row">
+            <div class="form-group flex-1">
+                <label class="form-label" for="nbMotardMax">
+                    👥 Max participants *
+                </label>
+                <input
+                        id="nbMotardMax"
+                        formControlName="nbMotardMax"
+                        type="number"
+                        min="2"
+                        max="50"
+                        class="form-input"
+                        [class.error]="isFieldInvalid('nbMotardMax')"
+                />
+                <div *ngIf="isFieldInvalid('nbMotardMax')" class="error-message">
+                    {{ getFieldError('nbMotardMax') }}
+                </div>
+            </div>
+
+            <div class="form-group flex-1">
+                <label class="form-label" for="distanceKm">
+                    🛣️ Distance (km)
+                </label>
+                <input
+                        id="distanceKm"
+                        formControlName="distanceKm"
+                        type="number"
+                        min="1"
+                        class="form-input"
+                        [class.error]="isFieldInvalid('distanceKm')"
+                        placeholder="150"
+                />
+                <div *ngIf="isFieldInvalid('distanceKm')" class="error-message">
+                    {{ getFieldError('distanceKm') }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div *ngIf="successMessage" class="success-message">
+            {{ successMessage }}
+        </div>
+        <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+        </div>
+
+        <!-- Bouton de soumission -->
+        <button
+                type="submit"
+                class="submit-btn"
+                [disabled]="loading || rdvForm.invalid"
+        >
+            <span *ngIf="loading" class="spinner"></span>
+            <span *ngIf="!loading">🏍️ Créer le rendez-vous</span>
+            <span *ngIf="loading">Création en cours...</span>
+        </button>
     </form>
-
-
-    <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
-    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
 </div>

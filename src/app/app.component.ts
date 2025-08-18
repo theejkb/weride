@@ -10,7 +10,9 @@ import {NavbarComponent} from "./shared/navbar/navbar.component";
   imports: [RouterModule, CommonModule, NavbarComponent],
   template: `
     <app-navbar></app-navbar>
-    <router-outlet></router-outlet>
+    <div class="main-container">
+        <router-outlet></router-outlet>
+    </div>
   `,
 })
 export class AppComponent {

@@ -23,6 +23,24 @@ export class AuthService {
     constructor() {
         onAuthStateChanged(this.auth, user => {
             this._user$.next(user);
+            console.log(this.user$.pipe())
+        });
+    }
+
+    get user(): User | null {
+        return this._user$.value || null;
+    }
+
+    async getUser(): Promise<User | null> {
+        if (this.user) return this.user;
+
+        return new Promise(resolve => {
+            const sub = this.user$.subscribe(user => {
+                if(user) {
+                    resolve(user);
+                    sub.unsubscribe();
+                }
+            });
         });
     }
 

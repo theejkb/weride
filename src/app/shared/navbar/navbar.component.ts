@@ -45,10 +45,6 @@ import {AuthService} from "../../core/auth.service";
                         <span class="mobile-nav-icon">➕</span>
                         <span class="mobile-nav-text">Créer</span>
                     </a>
-                    <a routerLink="/" class="mobile-nav-item">
-                        <span class="mobile-nav-icon">👥</span>
-                        <span class="mobile-nav-text">Groupes</span>
-                    </a>
                     <a *ngIf="user$ | async as user; else login" href="#" class="mobile-nav-item">
                         <span class="mobile-nav-icon">👤</span>
                         <span class="mobile-nav-text">{{user.displayName}}</span>
@@ -60,10 +56,6 @@ import {AuthService} from "../../core/auth.service";
                             <span class="mobile-nav-text">Login</span>
                         </a>
                     </ng-template>
-
-                    <a *ngIf="user$ | async as user;" href="#" class="mobile-nav-item">
-                        <span (click)="logout()" class="mobile-nav-text">Logout</span>
-                    </a>
                 </div>
             </div>
         </nav>

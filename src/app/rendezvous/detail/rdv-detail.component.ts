@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import {ActivatedRoute, RouterLink} from '@angular/router';
-import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { RendezVous } from "../models/rendezvous.model";
 import { Utils } from "../../shared/utils";
 import {CommonModule} from "@angular/common";
-import {RendezvousService} from "../rendezvous.service";
+import {RendezvousService} from "../../core/rendezvous.service";
 
 @Component({
     selector: 'app-rdv-detail',
